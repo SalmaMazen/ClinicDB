@@ -1,0 +1,22 @@
+﻿@page
+@model databaseProject.Pages.Patients.prescriptiondetailsModel
+@{
+    Layout = "~/Pages/Patients/PatientLayout.cshtml";
+    ViewData["Title"] = "Prescription Data";
+
+
+}
+
+<h2>Prescription Data</h2>
+
+<div class="mainContent">
+
+    <p><strong>Patient ID:</strong> @Model.PatientID</p>
+    <p><strong>Patient Name:</strong> @Model.PatientName</p>
+    <p><strong>Date:</strong> @Model.Date</p>
+    <p><strong>Medication:</strong> @Model.Medication</p>
+    <p><strong>Dosage:</strong> @Model.Dosage</p>
+    <p><strong>Instructions:</strong> @Model.Instructions</p>
+    <p><strong>Doctor Name:</strong> @Model.DoctorName</p>
+
+</div>

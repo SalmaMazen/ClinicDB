@@ -1,0 +1,17 @@
+﻿@page
+@model databaseProject.Pages.Doctor.DoctorHomeModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Home page";
+
+}
+
+<h2>Hello, Dr. @Model.DoctorName</h2>
+
+<div class="mainContent">
+
+    <p><strong>Specialty:</strong> @Model.Speciality</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Phone number:</strong> @Model.Phone</p>
+
+</div>

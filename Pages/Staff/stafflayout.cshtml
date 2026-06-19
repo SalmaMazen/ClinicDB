@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Clinic</title>
+
+    <style>
+
+        .container {
+            padding: 10px;
+            text-align: center;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #dcfaf6;
+        }
+
+        .navbar {
+            background-color: #077d6d;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border-radius: 3px;
+        }
+
+            .navbar a {
+                color: white;
+                text-decoration: none;
+                padding: 8px 15px;
+                border-radius: 4px;
+            }
+
+                .navbar a:hover {
+                    background-color: #056a5c;
+                }
+
+        textarea {
+            width: 300px;
+            margin: 10px 0 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            resize: none;
+        }
+
+        .mainContent {
+            display: inline-block;
+            margin: 20px auto;
+            padding: 20px 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .functionList {
+            border-left: 2px solid #077d6d;
+            margin-top: 10px;
+        }
+
+            .functionList li {
+                margin-bottom: 20px;
+            }
+
+        button[type="submit"] {
+            background-color: #077d6d;
+            color: white;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+    <header>
+
+        <nav class="navbar">
+
+            <div class="nav-link">
+
+                <a asp-page="/Staff/StaffHome">Staff Home</a>
+                <a asp-page="/Staff/Appointments">Appointments</a>
+                <a asp-page="/Staff/MedicalRecords">Medical Records</a>
+                <a asp-page="/Staff/Bills">Bills</a>
+                <a asp-page="/Staff/Reports">Reports</a>
+                <a asp-page="/Staff/Schedule">My Schedule</a>
+                <a asp-page="/Staff/deletepatient">Delete Patient</a>
+                <a asp-page="/Staff/EditStaffProfile">My Profile</a>
+                <a asp-page="/Index">Logout</a>
+
+
+            </div>
+
+        </nav>
+
+    </header>
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

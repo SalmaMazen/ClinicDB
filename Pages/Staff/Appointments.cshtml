@@ -1,0 +1,69 @@
+﻿@page
+@model databaseProject.Pages.Staff.AppointmentsModel
+@{
+    Layout = "~/Pages/staff/stafflayout.cshtml";
+    ViewData["Title"] = "Appointments";
+
+}
+
+<h2>Appointments</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var appt in Model.AppointmentList)
+            {
+                <li>
+                    <strong>Date:</strong> @appt.Date,
+                    <strong>Appointment ID:</strong>
+                    <a asp-page="/Staff/aptdetails" asp-route-id="@appt.AppointmentID">@appt.AppointmentID</a>
+                </li>
+            }
+        </ul>
+
+    </div>
+
+</div>
+
+
+<h2>Create a New Appointment</h2>
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+
+
+    <form method="post">
+
+        <label><strong>Patient ID:</strong> </label>
+        <input type="text" id="patientID" name="patientID" />
+
+        <br /> <br />
+        <label><strong>Appointment Time:</strong> </label>
+        <input type="time" id="AppointmentTime" name="AppointmentTime" />
+
+        <br /> <br />
+        <label><strong>Appointment Date:</strong> </label>
+        <input type="date" id="Appointmentdate" name="Appointmentdate" />
+
+        <br /> <br />
+        <label><strong>Doctor ID:</strong> </label>
+        <input type="text" id="DoctorID" name="DoctorID" />
+        <br /> <br />
+
+        <label><strong>Equipment used:</strong> </label>
+        <br />
+        <input type="text" id="EquipmentID" name="EquipmentID" placeholder="Enter Equipment ID" />
+        <br /> <br />
+
+
+        <button type="submit">Add Appointment</button>
+
+    </form>
+
+</div>

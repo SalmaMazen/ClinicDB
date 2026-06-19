@@ -1,0 +1,18 @@
+﻿@page
+@model databaseProject.Pages.Patients.BillDetailsModel
+@{
+    Layout = "~/Pages/Patients/PatientLayout.cshtml";
+    ViewData["Title"] = "Bill Details";
+}
+
+<h2>Bill Data </h2>
+
+<div class="mainContent">
+
+    <p><strong>Patient Name:</strong> @Model.PatientName</p>
+    <p><strong>Payment Date:</strong> @Model.PaymentDate</p>
+    <p><strong>Amount:</strong> @Model.Amount</p>
+    <p><strong>Payment Method:</strong> @Model.PaymentMethod</p>
+    <p><strong>Appointment ID:</strong> <a asp-page="/Patients/aptdetails" asp-route-id="@Model.AppointmentID">@Model.AppointmentID</a></p>
+
+</div>

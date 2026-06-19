@@ -1,0 +1,42 @@
+﻿@page
+@model databaseProject.Pages.Staff.deletepatientModel
+@{
+    Layout = "~/Pages/Staff/stafflayout.cshtml";
+    ViewData["Title"] = "Delete Patient Access";
+}
+
+
+<h2>Delete Patient Access</h2>
+
+<div class="mainContent">
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+        <p style="color: #b00020; background-color: #ffe6e6; padding: 10px; border-radius: 4px;">
+            <strong>Error:</strong> @Model.ErrorMessage
+        </p>
+}
+
+
+    <form method="post" asp-page-handler="Load">
+        <label><strong>Patient ID:</strong></label>
+        <input type="number" asp-for="PatientId" required />
+        <button type="submit">Load User</button>
+    </form>
+
+    <br /><hr /><br />
+
+    <div style="background-color: #f9f9f9; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+        <h3>Patient Details</h3>
+        <p><strong>Name:</strong> @Model.FullName</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+
+        <br />
+
+        <form method="post" asp-page-handler="Delete" onsubmit="return confirm('Are you sure you want to revoke access? This patient will no longer be able to log in.');">
+
+            <input type="hidden" asp-for="PatientId" />
+
+            <button type="submit" style="background-color: #b00020; color: white; padding: 10px 20px; border: none; cursor: pointer;">Revoke Access (Delete)</button>
+        </form>
+    </div>

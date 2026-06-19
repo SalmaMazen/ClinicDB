@@ -1,0 +1,45 @@
+﻿@page
+@model databaseProject.Pages.Staff.EditStaffProfileModel
+@{
+    Layout = "~/Pages/Staff/stafflayout.cshtml";
+
+    ViewData["Title"] = "Profile";
+
+}
+
+<h2>Update Profile</h2>
+
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post">
+
+        <label><strong>Phone number:</strong> </label>
+        <input type="text" id="staffNumber" name="Phone" value="@Model.Phone" placeholder="Current Number">
+
+        <br /> <br />
+
+        <label><strong>Email:</strong> </label>
+        <input type="email" id="staffEmail" name="Email" value="@Model.Email" placeholder="Current Email">
+
+        <br /><br />
+
+        <label><strong>Username:</strong> </label>
+        <input type="text" id="staffUsername" name="Username" value="@Model.Username" placeholder="Current Username">
+
+        <br /><br />
+        <label><strong>Password:</strong> </label>
+        <input type="password" id="staffPass" name="NewPassword" placeholder="Type new password">
+
+        <br /><br />
+
+        <button type="submit">Update contact information</button>
+
+    </form>
+
+</div>
+

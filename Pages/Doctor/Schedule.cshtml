@@ -1,0 +1,17 @@
+﻿@page
+@model databaseProject.Pages.Doctor.ScheduleModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Schedule";
+
+}
+
+<h2>My Schedule</h2>
+
+<div class="mainContent">
+
+    <p><strong>Attendance Time:</strong> @Model.ArrivalTime</p>
+    <p><strong>Departure Time:</strong> @Model.LeavingTime</p>
+    <p><strong>Number of Shifts:</strong> @Model.NumShifts</p>
+
+</div>

@@ -1,0 +1,26 @@
+﻿@page
+@model databaseProject.Pages.Doctor.ReportsModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Reports";
+
+}
+
+<h2>Reports</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var item in Model.ReportsList)
+            {
+                <li>
+                    <strong>Report ID:</strong><a asp-page="/Doctor/reportdetails" asp-route-id="@item.ReportID">@item.ReportID</a><span style="font-size:0.9em; color:gray;">(Created: @item.Date)</span>
+                </li>
+            }
+        </ul>
+
+    </div>
+
+</div>

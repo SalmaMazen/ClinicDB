@@ -1,0 +1,77 @@
+﻿@page
+@model databaseProject.Pages.EditScheduleModel
+@{
+    Layout = "~/Pages/Admin/adminlayout.cshtml";
+    ViewData["Title"] = "Edit Schedule";
+}
+
+<h2>Edit Schedule</h2>
+
+<div class="mainContent">
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+}
+
+    <form method="post" asp-page-handler="Load">
+        <label>User Type</label>
+        <select asp-for="UserType" onchange="this.form.submit()" formmethod="post" formaction="?handler=ChangeUserType">
+            <option value="Staff">Staff</option>
+            <option value="Doctor">Doctor</option>
+        </select>
+        <br /><br />
+
+        @if (Model.UserType == "Doctor")
+        {
+            <label>Doctor</label>
+            <select asp-for="DoctorId">
+                <option value="0">-- Select doctor --</option>
+                @foreach (var d in Model.DoctorOptions)
+                {
+                    <option value="@d.Id">@d.Id - @d.Name</option>
+                }
+            </select>
+        }
+        else
+        {
+            <label>Staff Member</label>
+            <select asp-for="StaffId">
+                <option value="0">-- Select staff --</option>
+                @foreach (var s in Model.StaffOptions)
+                {
+                    <option value="@s.Id">@s.Id - @s.Name</option>
+                }
+            </select>
+        }
+
+        <br /><br />
+
+        <button type="submit">Load Schedule</button>
+    </form>
+
+    <hr />
+
+    <form method="post" asp-page-handler="Update">
+        <input type="hidden" asp-for="UserId" />
+        <input type="hidden" asp-for="UserType" />
+        <input type="hidden" asp-for="StaffId" />
+        <input type="hidden" asp-for="DoctorId" />
+
+        @if (Model.UserId > 0)
+        {
+            <p><strong>Selected User:</strong> @(Model.SelectedUserName ?? "(unknown)") (ID: @Model.UserId)</p>
+        }
+
+        <label>Attendance Time</label>
+        <input type="time" asp-for="ArrivalTime" /><br /><br />
+
+        <label>Departure Time</label>
+        <input type="time" asp-for="LeavingTime" /><br /><br />
+
+        <label>Number of Shifts</label>
+        <input type="text" asp-for="NumShifts" /><br /><br />
+
+        <button type="submit">Update Schedule</button>
+    </form>
+</div>

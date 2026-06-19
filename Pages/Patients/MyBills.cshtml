@@ -1,0 +1,26 @@
+﻿@page
+@model databaseProject.Pages.Patients.MyBillsModel
+@{
+	Layout = "~/Pages/Patients/PatientLayout.cshtml";
+	ViewData["Title"] = "My Bills";
+
+}
+
+<h2>Bills</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var item in Model.BillList)
+            {
+                <li>
+                    <strong>Bill ID:</strong> <a asp-page="/Patients/BillDetails" asp-route-id="@item.Id">@item.Id</a>
+                </li>
+            }
+        </ul>
+
+    </div>
+
+</div>

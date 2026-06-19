@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider / VS Code (in case used)
+.idea/
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db

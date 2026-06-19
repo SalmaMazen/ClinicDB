@@ -1,0 +1,61 @@
+﻿@page
+@model databaseProject.Pages.Staff.BillsModel
+@{
+    Layout = "~/Pages/staff/stafflayout.cshtml";
+    ViewData["Title"] = "Bills";
+}
+
+<h2>Bills</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var billId in Model.BillIds)
+            {
+                <li><strong>Bill ID:</strong> <a asp-page="/Staff/BillDetails" asp-route-id="@billId">@billId</a></li>
+            }
+        </ul>
+
+    </div>
+
+</div>
+
+<h2>Issue a New Bill</h2>
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post">
+
+        <label><strong>Patient ID:</strong> </label>
+        <input type="text" id="patientID" name="patientID" />
+
+        <br /> <br />
+        <label><strong>Appointment ID:</strong> </label>
+        <input type="text" id="AppointmentID" name="AppointmentID" />
+
+        <br /> <br />
+        <label><strong>Payment Date:</strong> </label>
+        <input type="date" id="Paymentdate" name="Paymentdate" />
+
+        <br /> <br />
+        <label><strong>Payment Amount:</strong> </label>
+        <input type="text" id="PaymentAmount" name="PaymentAmount" />
+        <br /> <br />
+
+        <label><strong>Payment Method:</strong> </label>
+        <input type="text" id="PaymentMethod" name="PaymentMethod" />
+
+        <br /> <br />
+
+
+        <button type="submit">Create Bill</button>
+
+    </form>
+
+</div>

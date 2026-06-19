@@ -1,0 +1,68 @@
+﻿@page
+@model databaseProject.Pages.Staff.ReportsModel
+@{
+    Layout = "~/Pages/staff/stafflayout.cshtml";
+    ViewData["Title"] = "Reports";
+}
+
+
+<h2>Reports</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var reportId in Model.ReportIds)
+            {
+                <li><strong>Report ID:</strong> <a asp-page="/Staff/reportdetails" asp-route-id="@reportId">@reportId</a></li>
+            }
+        </ul>
+
+    </div>
+
+</div>
+
+<h2>Write New Report</h2>
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post">
+
+        <label><strong>Report Type:</strong> </label>
+        <input type="text" id="ReportType" name="ReportType" />
+
+        <br /> <br />
+        <label><strong>Date Created:</strong> </label>
+        <input type="date" id="dateCreated" name="dateCreated" />
+
+        <br /> <br />
+        <label><strong>Purpose:</strong> </label>
+        <br />
+        <textarea id="Purpose" name="Purpose" rows="4" cols="25" placeholder="Enter Purpose here"></textarea>
+
+
+        <br /> <br />
+        <label><strong>Description:</strong> </label>
+        <br />
+        <textarea id="Description" name="Description" rows="4" cols="25" placeholder="Enter Description here"></textarea>
+
+
+        <br /> <br />
+        <label><strong>Used records (separate IDs with spaces):</strong> </label>
+        <br />
+        <input type="text" id="RecordIDs" name="RecordIDs" placeholder="e.g. 12 34 56" />
+
+
+        <br /> <br />
+
+
+        <button type="submit">Create Report</button>
+
+    </form>
+
+</div>

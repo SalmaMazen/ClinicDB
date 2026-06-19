@@ -1,0 +1,49 @@
+﻿@page
+@model databaseProject.Pages.Doctor.EditMedicalRecordModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = " Edit Medical Record";
+
+}
+
+<h2>Record Data</h2>
+<div class="mainContent">
+    <p><strong>Diagnosis:</strong> @Model.DiagnosisText</p>
+    <p><strong>Patient ID:</strong> @Model.PatientID</p>
+    <p><strong>Date Created:</strong> @Model.DateCreated</p>
+    <p><strong>Number of Prescriptions:</strong> @Model.NumPrescriptions</p>
+    <p><strong>Number of Appointments:</strong> @Model.NumAppointments</p>
+    <p><strong>Gender:</strong> @Model.Gender</p>
+    <p><strong>Date of Birth:</strong> @Model.BirthDate</p>
+</div>
+
+<br />
+
+<h2>Appointments for @Model.PatientName</h2>
+
+<div class="mainContent">
+    <div class="functionList">
+        <ul>
+            @foreach (var apt in Model.AppointmentList)
+            {
+                <li>
+                    <strong>Date:</strong> @apt.Date,<strong>Appointment ID:</strong><a asp-page="/Doctor/aptdetails" asp-route-id="@apt.Id">@apt.Id</a>
+                </li>
+            }
+        </ul>
+    </div>
+</div>
+
+<br />
+
+<h2>Update diagnosis for @Model.PatientName</h2>
+
+<div class="mainContent">
+    <form method="post">
+        <label>Diagnosis: </label>
+        <br />
+        <textarea name="DiagnosisText" rows="8" cols="50" placeholder="Enter diagnosis here">@Model.DiagnosisText</textarea>
+        <br /> <br />
+        <button type="submit" class="btn btn-primary">Update diagnosis</button>
+    </form>
+</div>

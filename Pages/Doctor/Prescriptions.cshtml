@@ -1,0 +1,64 @@
+﻿@page
+@model databaseProject.Pages.Doctor.PrescriptionsModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Prescriptions";
+
+}
+
+<h2>Written Prescriptions</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var item in Model.PrescriptionList)
+            {
+                <li>
+                    <strong>Date Issued:</strong> @item.DateIssued,<strong>Prescription ID:</strong><a asp-page="/Doctor/prescriptiondetails" asp-route-id="@item.PrescriptionID">@item.PrescriptionID</a>
+                </li>
+            }
+        </ul>
+
+    </div>
+
+</div>
+
+<h2>Write New Prescription</h2>
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post">
+
+        <label><strong>Record ID:</strong> </label>
+        <input type="text" name="RecordID" required />
+        <br /> <br /> <br />
+
+        <label><strong>Medication:</strong> </label>
+        <input type="text" name="Medication" required />
+        <br /> <br />
+
+        <label><strong>Dosage:</strong> </label>
+        <input type="text" name="Dosage" required />
+        <br /> <br />
+
+        <label><strong>Instructions:</strong> </label>
+        <br />
+        <textarea name="Instructions" rows="4" cols="25" placeholder="Enter instructions here" required></textarea>
+        <br /> <br />
+
+        <label><strong>Date Issued:</strong> </label>
+        <input type="date" name="DateIssued" required />
+
+        <br /> <br />
+
+        <button type="submit" class="btn btn-primary">Add prescription</button>
+
+    </form>
+
+</div>

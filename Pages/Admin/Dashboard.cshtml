@@ -1,0 +1,26 @@
+﻿@page
+@model databaseProject.Pages.DashboardModel
+@{
+    Layout = "~/Pages/Admin/adminlayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Managerial Dashboard</h2>
+
+<div class="mainContent">
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <p><strong>Total Patients:</strong> @Model.TotalPatients</p>
+    <p><strong>Total Revenue:</strong> @Model.TotalRevenue</p>
+
+    <h3>Appointments per Doctor</h3>
+    <ul>
+        @foreach (var item in Model.AppointmentsPerDoctor)
+        {
+            <li>@item.DoctorName – Appointments: @item.Count</li>
+        }
+    </ul>
+</div>

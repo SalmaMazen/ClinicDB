@@ -1,0 +1,45 @@
+﻿@page
+@model databaseProject.Pages.SignupModel
+@{
+    ViewData["Title"] = "Patient Sign Up";
+}
+
+<h2>Patient Sign Up</h2>
+
+<div class="mainContent">
+    <form method="post">
+
+        <label>First Name:</label><br />
+        <input type="text" name="FirstName" placeholder="Enter first name" required /><br /><br />
+
+        <label>Last Name:</label><br />
+        <input type="text" name="LastName" placeholder="Enter last name" required /><br /><br />
+
+        <label>Date of Birth:</label><br />
+        <input type="date" name="BirthDate" required /><br /><br />
+
+        <label>Gender:</label><br />
+        <select name="Gender">
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+        </select><br /><br />
+
+        <label>Email:</label><br />
+        <input type="email" name="Email" placeholder="Enter email" required /><br /><br />
+
+        <label>Username:</label><br />
+        <input type="text" name="Username" placeholder="Choose username" required /><br /><br />
+
+        <label>Password:</label><br />
+        <input type="password" name="Password" placeholder="Choose password" required /><br /><br />
+
+        <label>Phone Number:</label><br />
+        <input type="text" name="PhoneNumber" placeholder="Enter phone number" /><br /><br />
+
+        <label>Address:</label><br />
+        <input type="text" name="Address" placeholder="Enter address" /><br /><br />
+
+        <button type="submit" class="btn btn-primary">Create Account</button>
+
+    </form>
+</div>

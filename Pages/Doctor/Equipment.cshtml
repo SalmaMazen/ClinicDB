@@ -1,0 +1,46 @@
+﻿@page
+@model databaseProject.Pages.Doctor.EquipmentModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Equipment";
+
+}
+<h2>Authorised Equipment</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var item in Model.EquipmentList){
+            <li class="equipment-item" style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+
+                <form method="post">
+
+                    <label><strong>Equipment ID:</strong> @item.EquipmentID</label>
+                    <br />
+                    <label><strong>Equipment Description:</strong> @item.Description</label>
+                    <br />
+                    <label><strong>Current Status:</strong> @item.Status</label>
+
+                    <div class="status-edit-area" style="margin-top: 10px;">
+
+                        <input type="hidden" name="SelectedEquipmentId" value="@item.EquipmentID" />
+
+                        <label for="status-@item.EquipmentID">Set Status:</label>
+
+                        <select id="status-@item.EquipmentID" name="NewStatus">
+                            <option value="Available">Available</option>
+                            <option value="In Use">In Use</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+
+                        <button type="submit" class="small-button">Update</button>
+                    </div>
+                </form>
+            </li>}
+        </ul>
+
+    </div>
+
+</div>

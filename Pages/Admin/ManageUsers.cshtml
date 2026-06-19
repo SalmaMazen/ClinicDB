@@ -1,0 +1,121 @@
+﻿@page
+@model databaseProject.Pages.ManageUsersModel
+@{
+    Layout = "~/Pages/Admin/adminlayout.cshtml";
+    ViewData["Title"] = "Manage Users";
+}
+
+<h2>Manage Users</h2>
+
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post" asp-page-handler="Load">
+        <label>Role</label>
+        <select asp-for="Role">
+            <option value="Doctor">Doctor</option>
+            <option value="Staff">Staff</option>
+        </select><br /><br />
+
+        <label>User ID</label>
+        <input type="number" asp-for="UserId" /><br /><br />
+
+        <button type="submit">Load User</button>
+    </form>
+
+    <hr />
+
+    <form id="updateForm" method="post" asp-page-handler="Update">
+        <input type="hidden" asp-for="Role" />
+        <input type="hidden" asp-for="UserId" />
+
+            <label>First Name</label>
+            <input type="text" asp-for="FirstName"><br /><br />
+
+            <label>Last Name</label>
+            <input type="text" asp-for="LastName" /><br /><br />
+
+            <label>Email</label>
+            <input type="email" asp-for="Email" /><br /><br />
+
+            <label>Username</label>
+            <input type="text" asp-for="Username" /><br /><br />
+
+            <label>Reset Password (optional)</label>
+            <input type="password" asp-for="NewPassword" placeholder="Leave blank to keep current" /><br /><br />
+
+            @if (Model.Role == "Staff")
+            {
+                <label>Is Admin</label><input type="checkbox" asp-for="IsAdmin" />
+                <br />
+            }
+    </form>
+
+    <form id="deleteForm" method="post" asp-page-handler="Delete">
+        <input type="hidden" asp-for="Role" />
+        <input type="hidden" asp-for="UserId" />
+    </form>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; width:90%; margin:0.5rem auto 1rem;">
+        <div style="width:60%; display:flex; justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('updateForm').submit()">Update User</button>
+        </div>
+        <div>
+            <button type="button" class="btn btn-danger" onclick="document.getElementById('deleteForm').submit()">Revoke User Access</button>
+        </div>
+    </div>
+
+</div>
+<br/>
+
+
+<h2>Add New User</h2>
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post" asp-page-handler="Add">
+
+        <label>Role</label>
+        <select asp-for="Role">
+            <option value="Doctor">Doctor</option>
+            <option value="Staff">Staff</option>
+        </select><br /><br />
+
+        <label>First Name:</label><br />
+        <input type="text" asp-for="NewFirstName" placeholder="Enter first name" required /><br /><br />
+
+        <label>Last Name:</label><br />
+        <input type="text" asp-for="NewLastName" placeholder="Enter last name" required /><br /><br />
+
+        <label>Hiring Date:</label><br />
+        <input type="date" asp-for="NewHiringDate" />
+
+        <br /><br />
+        <label>Speciality:</label><br />
+        <input type="text" asp-for="NewSpeciality" placeholder="Enter speciality" /><br /><br />
+
+        <label>Email:</label><br />
+        <input type="email" asp-for="NewEmail" placeholder="Enter email" required /><br /><br />
+
+        <label>Username:</label><br />
+        <input type="text" asp-for="NewUsername" placeholder="Choose username" required /><br /><br />
+
+        <label>Password:</label><br />
+        <input type="password" asp-for="NewPassword" placeholder="Choose password" required /><br /><br />
+
+        <label>Phone Number:</label><br />
+        <input type="text" asp-for="NewPhoneNumber" placeholder="Enter phone number" /><br /><br />
+
+        <button type="submit" class="btn btn-primary">Create User</button>
+
+    </form>
+
+</div>

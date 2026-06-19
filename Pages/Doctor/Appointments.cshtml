@@ -1,0 +1,27 @@
+﻿@page
+@model databaseProject.Pages.Doctor.AppointmentsModel
+@{
+	Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Appointments";
+
+}
+
+<h2>My Appointments</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var item in Model.AppointmentList)
+            {
+                <li>
+                    <strong>Date:</strong> @item.Date,<strong>Appointment ID:</strong><a asp-page="/Doctor/aptdetails" asp-route-id="@item.Id">@item.Id</a>
+                </li>
+            }
+
+        </ul>
+
+    </div>
+
+</div>

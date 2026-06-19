@@ -1,0 +1,28 @@
+﻿@page
+@model databaseProject.Pages.Staff.MedicalRecordsModel
+@{
+    Layout = "~/Pages/staff/stafflayout.cshtml";
+    ViewData["Title"] = "Medical Records";
+
+}
+
+<h2>Patient Medical Records</h2>
+
+<div class="mainContent">
+
+    <div class="functionList">
+
+        <ul>
+            @foreach (var record in Model.RecordList)
+            {
+                <li>
+                    <strong>Record ID:</strong> @record.RecordID,
+                    <strong>Patient:</strong> @record.PatientName
+                    (<a asp-page="/Staff/viewMedicalRecord" asp-route-id="@record.RecordID">View</a>)
+                </li>
+            }
+        </ul>
+
+    </div>
+
+</div>

@@ -1,0 +1,40 @@
+﻿@page
+@model databaseProject.Pages.Patients.EditPatientProfileModel
+@{
+	Layout = "~/Pages/Patients/PatientLayout.cshtml";
+    ViewData["Title"] = "Edit Patient Profile";
+
+}
+<h2>Update Profile</h2>
+
+<div class="mainContent">
+
+    <form method="post">
+
+        <label><strong>Phone number:</strong> </label>
+        <input type="text" name="Phone" value="@Model.Phone" placeholder="Enter Number">
+        <br /> <br />
+
+        <label><strong>Email:</strong> </label>
+        <input type="email" name="Email" value="@Model.Email" placeholder="Enter Email">
+        <br /> <br />
+
+        <label><strong>Address:</strong> </label>
+        <input type="text" name="Address" value="@Model.Address" placeholder="Enter Address">
+        <br /> <br />
+
+        <label><strong>Username:</strong> </label>
+        <input type="text" name="Username" value="@Model.Username" placeholder="Enter Username">
+        <br /> <br />
+
+        <label><strong>New Password:</strong> </label>
+        <input type="password" name="NewPassword" placeholder="Leave blank to keep current password">
+
+        <br /> <br />
+
+        <button type="submit" class="btn btn-primary">Update contact information</button>
+
+
+    </form>
+
+</div>

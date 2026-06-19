@@ -1,0 +1,49 @@
+﻿@page
+@model databaseProject.Pages.Admin.EditStaffProfileModel
+@{
+	Layout = "~/Pages/Admin/adminlayout.cshtml";
+	ViewData["Title"] = "Edit Schedule";
+}
+
+<h2>Update Profile</h2>
+
+<div class="mainContent">
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <p style="color: #b00020;"><strong>@Model.ErrorMessage</strong></p>
+    }
+
+    <form method="post">
+
+        <label><strong>Phone number:</strong> </label>
+        <input type="text" asp-for="Phone" id="staffNumber" placeholder="Current Number" />
+
+        <br /> <br />
+
+        <label><strong>Email:</strong> </label>
+        <input type="email" asp-for="Email" id="staffEmail" placeholder="Current Email" />
+
+        <br />
+
+        <br />
+
+        <label><strong>Username:</strong> </label>
+        <input type="text" asp-for="Username" id="staffUsername" placeholder="Current Username" />
+
+        <br />
+
+        <br />
+        <label><strong>Password:</strong> </label>
+        <input type="password" asp-for="NewPassword" id="staffPass" placeholder="Type new password" />
+
+
+        <br />
+
+        <br />
+
+        <button type="submit">Update contact information</button>
+
+    </form>
+
+</div>

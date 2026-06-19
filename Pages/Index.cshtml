@@ -1,0 +1,43 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div style="background-color: #ffcccc; color: red; padding: 10px; border: 1px solid red;">
+        <strong>Error:</strong> @Model.ErrorMessage
+    </div>
+}
+
+<h2>Login</h2>
+
+<div class="mainContent">
+    <form method="post">
+
+        <label>Username:</label><br />
+        <input type="text" name="username" placeholder="Enter username" required /><br /><br />
+
+        <label>Password:</label><br />
+        <input type="password" name="password" placeholder="Enter password" required /><br /><br />
+
+        <p>Select Role:</p>
+
+        <input type="radio" id="Patient" name="user" value="Patient">
+        <label for="Patient">Patient</label><br>
+
+        <input type="radio" id="Doctor" name="user" value="Doctor">
+        <label for="Doctor">Doctor</label><br>
+
+        <input type="radio" id="Staff" name="user" value="Staff">
+        <label for="Staff">Clinic Staff</label><br>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+</div>
+<br />
+
+

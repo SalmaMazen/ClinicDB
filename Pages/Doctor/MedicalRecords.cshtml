@@ -1,0 +1,57 @@
+﻿@page
+@model databaseProject.Pages.Doctor.MedicalRecordsModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+    ViewData["Title"] = "Medical Records";
+
+}
+
+<h2>Patient Medical Records</h2>
+
+<div class="mainContent">
+    <div class="functionList">
+        <ul>
+            @foreach (var record in Model.RecordsList)
+            {
+                <li>
+                    <strong>Record ID:</strong> @record.RecordID,
+                    <strong>Patient:</strong> @record.PatientName
+                    (<a asp-page="/Doctor/EditMedicalRecord" asp-route-id="@record.RecordID">View</a>)
+                </li>
+            }
+
+            @if (Model.RecordsList.Count == 0)
+            {
+                <li>No medical records found.</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<br />
+
+<h2>Create a New Record</h2>
+<div class="mainContent">
+
+    <form method="post">
+
+        <label><strong>Patient ID:</strong> </label>
+        <input type="text" name="NewPatientID" required />
+
+        <br /> <br />
+
+        <label><strong>Creation Date:</strong> </label>
+        <input type="date" name="NewDate" required />
+
+        <br /> <br />
+
+        <label>Diagnosis: </label>
+        <br />
+        <textarea name="NewDiagnosis" rows="8" cols="50" placeholder="Enter diagnosis here" required></textarea>
+        <br /> <br />
+
+        <button type="submit" class="btn btn-primary">Create Record</button>
+
+    </form>
+
+</div>

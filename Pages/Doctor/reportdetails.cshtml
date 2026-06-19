@@ -1,0 +1,23 @@
+﻿@page
+@model databaseProject.Pages.Doctor.reportdetailsModel
+@{
+    Layout = "~/Pages/Doctor/Doctorlayout.cshtml";
+	ViewData["Title"] = "Report Data";
+
+}
+
+
+
+<h2>Report Data</h2>
+
+<div class="mainContent">
+
+    <p><strong>Report ID:</strong> @Model.ReportID</p>
+    <p><strong>Staff ID:</strong> @Model.StaffID</p>
+    <p><strong>Report Type:</strong> @Model.ReportType</p>
+    <p><strong>Date Created:</strong> @Model.DateCreated</p>
+    <p><strong>Purpose:</strong> @Model.Purpose</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><a asp-page="/Doctor/usedMedicalRecords" asp-route-id="@Model.ReportID">Used Medical Records</a></p>
+
+</div>
